@@ -1,41 +1,19 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-.kotlin
-
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
-*.iml
-*.ipr
-.C:\Users\adamgaafar\Documents\Projects\Alang\src\main\antlr4\ArabicLang.g4
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# مخرجات البناء
 build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+target/
+*.class
 
-### VS Code ###
+# مخرجات الأمثلة والاختبارات
+examples/output/
+tests/_out/
+
+# المحررات
+.idea/
 .vscode/
-
-### Mac OS ###
+*.iml
+*.iws
+*.ipr
 .DS_Store
-
-src/main/antlr4/ArabicLang.g4
+promo/*.mp4
+promo/*.zip
+promo/*.wav
