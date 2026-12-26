@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Alang ad</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: #0A1020; }
+  body { font-family: "Segoe UI", Tahoma, sans-serif; color: #F3F6FB; }
+  #stage { position: relative; width: 1080px; height: 1080px; overflow: hidden;
+    background: radial-gradient(1200px 900px at 80% 0%, #15305E 0%, #0A1020 60%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .grid-bg { position: absolute; inset: 0; opacity: .07;
+    background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+    background-size: 54px 54px; }
+
+  /* scene 1 */
+  #logo { width: 220px; height: 220px; }
+  #s1-title { font-size: 190px; font-weight: 700; line-height: 1.1; margin-top: 10px; }
+  #s1-latin { font-size: 54px; font-weight: 600; letter-spacing: 6px; color: #8DB7F5; }
+  #s1-tag { font-size: 44px; margin-top: 40px; color: #DDE6F3; }
+  #s1-tag-en { font-size: 28px; margin-top: 8px; color: #8A9BB5; letter-spacing: 1px; }
+
+  /* scene 2 */
+  .big { font-size: 84px; font-weight: 700; line-height: 1.35; direction: rtl; }
+  .big .hl { color: #5AA6FF; }
+  .sub-en { font-size: 32px; color: #8A9BB5; margin-top: 34px; }
+
+  /* scene 3: editor */
+  #cap3 { position: absolute; top: 46px; left: 0; right: 0; text-align: center; }
+  #cap3 .ar { font-size: 50px; font-weight: 700; direction: rtl; }
+  #cap3 .en { font-size: 27px; color: #8A9BB5; margin-top: 6px; }
+  #editor { position: absolute; left: 70px; right: 70px; top: 180px; height: 476px; border-radius: 22px;
+    background: #FBFAF7; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
+  #editor .bar { height: 54px; background: #EFEDE8; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+  #editor .dots span { display: inline-block; width: 15px; height: 15px; border-radius: 50%; margin-right: 8px; }
+  #editor .fname { color: #555; font-size: 21px; direction: rtl; }
+  #editor .run { background: #1E6FD9; color: #fff; font-size: 20px; border-radius: 8px; padding: 5px 16px; }
+  #code { direction: rtl; padding: 26px 34px; font-size: 37px; line-height: 61px; color: #1F2430; position: relative; }
+  .ln { position: absolute; right: 0; width: 26px; text-align: left; color: #B0ADA5; font-size: 24px; }
+  .line { padding-right: 34px; white-space: pre; height: 61px; }
+  .kw { color: #0F766E; font-weight: 700; }
+  .q { color: #7C3AED; font-weight: 700; }
+  .fn { color: #1E6FD9; }
+  .str { color: #A16207; }
+  .caret { display: inline-block; width: 3px; height: 40px; background: #1E6FD9; vertical-align: middle; margin-right: 2px; }
+  #result { position: absolute; left: 70px; right: 70px; top: 690px; height: 340px; border-radius: 22px;
+    background: #111A2E; border: 1px solid #23324F; padding: 26px 34px; direction: rtl; }
+  #result .title { font-size: 24px; color: #8A9BB5; margin-bottom: 6px; }
+  .row { display: flex; align-items: center; height: 68px; border-bottom: 1px solid #22304A; font-size: 34px; }
+  .row:last-child { border-bottom: 0; }
+  .row .c1 { width: 190px; font-weight: 600; }
+  .row .c2 { width: 150px; color: #8DB7F5; }
+  .row .barwrap { flex: 1; height: 30px; position: relative; }
+  .row .barfill { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 6px; background: linear-gradient(270deg, #1E6FD9, #5AA6FF); }
+  .row .val { width: 110px; text-align: left; font-weight: 700; font-size: 34px; }
+  .row.head { height: 46px; font-size: 22px; color: #8A9BB5; }
+
+  /* scene 4: studio */
+  #cap4 { position: absolute; top: 70px; left: 0; right: 0; text-align: center; }
+  #cap4 .ar { font-size: 52px; font-weight: 700; direction: rtl; }
+  #cap4 .en { font-size: 27px; color: #8A9BB5; margin-top: 6px; }
+  #shotwrap { position: absolute; left: 60px; right: 60px; top: 250px; height: 700px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,.55); border: 1px solid #2A3B5C; background: #fff; }
+  #shot { position: absolute; width: 1266px; transform-origin: 100% 0; }
+
+  /* scene 5: features */
+  #cap5 { position: absolute; top: 80px; left: 0; right: 0; text-align: center; font-size: 56px; font-weight: 700; direction: rtl; }
+  #chips { position: absolute; top: 210px; left: 70px; right: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; direction: rtl; }
+  .chip { background: #111A2E; border: 1px solid #263755; border-radius: 20px; padding: 26px 30px; height: 150px; }
+  .chip .ar { font-size: 38px; font-weight: 700; }
+  .chip .en { font-size: 24px; color: #8A9BB5; margin-top: 8px; direction: ltr; text-align: right; }
+  .chip .ic { color: #5AA6FF; }
+  #who { position: absolute; bottom: 90px; left: 60px; right: 60px; text-align: center; direction: rtl; }
+  #who .t { font-size: 30px; color: #8A9BB5; margin-bottom: 18px; }
+  #who .p { font-size: 40px; font-weight: 600; }
+  #who .p span { color: #5AA6FF; margin: 0 14px; }
+
+  /* scene 6: CTA */
+  #s6-logo { width: 170px; height: 170px; }
+  #s6-title { font-size: 120px; font-weight: 700; margin-top: 10px; }
+  #s6-sub { font-size: 44px; direction: rtl; margin-top: 4px; }
+  #s6-en { font-size: 30px; color: #8A9BB5; margin-top: 6px; }
+  #s6-url { margin-top: 56px; font-size: 38px; font-weight: 600; background: #1E6FD9; padding: 20px 44px; border-radius: 16px; }
+  #s6-by { margin-top: 46px; font-size: 30px; color: #AFC0D8; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-bg" id="grid"></div>
+
+  <div class="scene center" id="s1">
+    <img id="logo" src="../assets/icon_1024.png">
+    <div id="s1-title">ألف</div>
+    <div id="s1-latin">ALANG 2.0</div>
+    <div id="s1-tag">لغة البيانات العربية</div>
+    <div id="s1-tag-en">The Arabic programming language for data</div>
+  </div>
+
+  <div class="scene center" id="s2">
+    <div class="big" id="s2a">بياناتك <span class="hl">بالعربية</span>.</div>
+    <div class="big" id="s2b">فلماذا تكتب أوامرها<br>بالإنجليزية؟</div>
+    <div class="sub-en" id="s2c">Your data is in Arabic. Why write its code in English?</div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div id="cap3"><div class="ar">اكتب من اليمين إلى اليسار</div><div class="en">Code written right to left, like Arabic itself</div></div>
+    <div id="editor">
+      <div class="bar"><div class="dots"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></div>
+        <div class="run" id="runbtn">◀ تشغيل</div><div class="fname">الطلاب.alam — استوديو ألف</div></div>
+      <div id="code"></div>
+    </div>
+    <div id="result">
+      <div class="title" id="restitle">النتيجة · ٣ صفوف</div>
+      <div class="row head"><div class="c1">الفصل</div><div class="c2">الطلاب</div><div class="barwrap"></div><div class="val">المعدل</div></div>
+      <div class="row" id="r0"><div class="c1">الأول</div><div class="c2">4</div><div class="barwrap"><div class="barfill"></div></div><div class="val">85</div></div>
+      <div class="row" id="r1"><div class="c1">الثالث</div><div class="c2">4</div><div class="barwrap"><div class="barfill"></div></div><div class="val">73.5</div></div>
+      <div class="row" id="r2"><div class="c1">الثاني</div><div class="c2">4</div><div class="barwrap"><div class="barfill"></div></div><div class="val">65</div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div id="cap4"><div class="ar">استوديو ألف: جداول ورسوم داخل المحرر</div><div class="en">AStudio: a right-to-left editor with live tables &amp; charts</div></div>
+    <div id="shotwrap"><img id="shot" src="../assets/studio-welcome.png"></div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div id="cap5">كل ما تحتاجه لبياناتك</div>
+    <div id="chips">
+      <div class="chip" id="c0"><div class="ar"><span class="ic">◆</span> استعلامات مثل SQL</div><div class="en">select · where · group · join</div></div>
+      <div class="chip" id="c1"><div class="ar"><span class="ic">◆</span> ملفات CSV و JSON</div><div class="en">read, clean, save</div></div>
+      <div class="chip" id="c2"><div class="ar"><span class="ic">◆</span> تقارير جاهزة للطباعة</div><div class="en">one-line HTML reports</div></div>
+      <div class="chip" id="c3"><div class="ar"><span class="ic">◆</span> رسوم بيانية</div><div class="en">charts in one line</div></div>
+      <div class="chip" id="c4"><div class="ar"><span class="ic">◆</span> أرقام عربية ٠١٢٣</div><div class="en">Arabic digits, hamza-insensitive</div></div>
+      <div class="chip" id="c5"><div class="ar"><span class="ic">◆</span> رسائل خطأ بالعربية</div><div class="en">clear errors, with hints</div></div>
+    </div>
+    <div id="who"><div class="t">لمن؟ · Built for</div>
+      <div class="p" id="whop">المعلمين<span>·</span>المحلات<span>·</span>المحاسبين<span>·</span>الموارد البشرية<span>·</span>الطلاب</div></div>
+  </div>
+
+  <div class="scene center" id="s6">
+    <img id="s6-logo" src="../assets/icon_1024.png">
+    <div id="s6-title">ألف</div>
+    <div id="s6-sub">مجانية ومفتوحة المصدر · للويندوز وماك ولينكس</div>
+    <div id="s6-en">Free &amp; open source · Windows, macOS, Linux</div>
+    <div id="s6-url">github.com/adamgaafar/ArabicLang</div>
+    <div id="s6-by">Made by Adam Gaafar</div>
+  </div>
+</div>
+
+<script>
+const DURATION = 31;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = x => 1 - Math.pow(1 - clamp(x), 3);
+// ظهور واختفاء المشهد
+function vis(t, a, b, f = .5) { return clamp((t - a) / f) * clamp((b - t) / f); }
+
+const CODE = [
+  [["الطلاب", ""], [" = ", ""], ["اقرأ_csv", "fn"], ["(", ""], ["\"الطلاب.csv\"", "str"], [")", ""]],
+  [["اختر", "kw"], [" الفصل، ", ""], ["عدد", "fn"], ["() ", ""], ["باسم", "q"], [" الطلاب،", ""]],
+  [["      متوسط", "fn"], ["(الرياضيات) ", ""], ["باسم", "q"], [" المعدل", ""]],
+  [["من", "q"], [" الطلاب", ""]],
+  [["جمع حسب", "q"], [" الفصل", ""]],
+  [["رتب حسب", "q"], [" المعدل ", ""], ["تنازليا", "q"]],
+];
+const ARD = "٠١٢٣٤٥٦٧٨٩";
+const total = CODE.map(l => l.reduce((s, p) => s + p[0].length, 0));
+
+function renderCode(n, showCaret) {
+  let html = "", left = n;
+  CODE.forEach((line, i) => {
+    let s = "";
+    const lineStart = left > 0;
+    for (const [txt, cls] of line) {
+      if (left <= 0) break;
+      const part = txt.slice(0, left);
+      left -= txt.length;
+      s += cls ? `<span class="${cls}">${part}</span>` : part;
+    }
+    const typingHere = lineStart && left <= 0;
+    if (typingHere && showCaret) s += '<span class="caret"></span>';
+    html += `<div class="ln" style="top:${26 + i * 61}px">${ARD[i + 1]}</div><div class="line">${s}</div>`;
+    if (left > 0) left = left; // استمر للسطر التالي
+  });
+  return html;
+}
+
+function render(t) {
+  // المشهد ١: الشعار
+  const v1 = vis(t, 0, 3.6, .4);
+  $("s1").style.opacity = t < .4 ? clamp(t / .4) : v1;
+  const sc = .6 + .4 * out(t / 1.0);
+  $("logo").style.transform = `scale(${sc}) rotate(${(1 - out(t / 1)) * -12}deg)`;
+  $("s1-title").style.opacity = clamp((t - .4) / .5);
+  $("s1-title").style.transform = `translateY(${(1 - out((t - .4) / .6)) * 40}px)`;
+  $("s1-latin").style.opacity = clamp((t - .8) / .5);
+  $("s1-tag").style.opacity = clamp((t - 1.3) / .5);
+  $("s1-tag-en").style.opacity = clamp((t - 1.6) / .5);
+
+  // المشهد ٢: السؤال
+  $("s2").style.opacity = vis(t, 3.6, 7.6);
+  $("s2a").style.opacity = clamp((t - 3.8) / .5);
+  $("s2a").style.transform = `translateY(${(1 - out((t - 3.8) / .6)) * 30}px)`;
+  $("s2b").style.opacity = clamp((t - 4.9) / .5);
+  $("s2b").style.transform = `translateY(${(1 - out((t - 4.9) / .6)) * 30}px)`;
+  $("s2c").style.opacity = clamp((t - 5.6) / .5);
+
+  // المشهد ٣: الكتابة من اليمين لليسار
+  $("s3").style.opacity = vis(t, 7.6, 17.4);
+  $("editor").style.transform = `translateY(${(1 - out((t - 7.6) / .7)) * 60}px)`;
+  const all = total.reduce((a, b) => a + b, 0);
+  const typed = Math.floor(clamp((t - 8.3) / 5.2) * all);
+  $("code").innerHTML = renderCode(typed, typed < all || Math.floor(t * 2) % 2 === 0);
+  const runT = 13.9;
+  $("runbtn").style.background = t > runT && t < runT + .35 ? "#0B4FA8" : "#1E6FD9";
+  $("runbtn").style.transform = t > runT && t < runT + .35 ? "scale(.94)" : "scale(1)";
+  const rv = clamp((t - (runT + .3)) / .5);
+  $("result").style.opacity = rv;
+  $("result").style.transform = `translateY(${(1 - out(rv)) * 40}px)`;
+  [85, 73.5, 65].forEach((v, i) => {
+    const r = $("r" + i), p = out((t - (runT + .6 + i * .25)) / .8);
+    r.style.opacity = clamp((t - (runT + .5 + i * .25)) / .3);
+    r.querySelector(".barfill").style.width = (p * v) + "%";
+  });
+
+  // المشهد ٤: لقطة الاستوديو
+  $("s4").style.opacity = vis(t, 17.4, 23);
+  const z = ease((t - 17.6) / 5.2);
+  const s = (958 / 1266) * (1 + .38 * z);
+  $("shot").style.transform = `translate(${-(1266 * s - 958) * 0 + 0}px, ${-z * 230}px) scale(${s})`;
+  $("shot").style.right = "0px";
+  $("shotwrap").style.transform = `translateY(${(1 - out((t - 17.4) / .7)) * 60}px)`;
+
+  // المشهد ٥: المزايا
+  $("s5").style.opacity = vis(t, 23, 27.6);
+  for (let i = 0; i < 6; i++) {
+    const p = out((t - (23.3 + i * .22)) / .5);
+    $("c" + i).style.opacity = p;
+    $("c" + i).style.transform = `translateY(${(1 - p) * 30}px)`;
+  }
+  $("who").style.opacity = clamp((t - 25) / .6);
+
+  // المشهد ٦: الدعوة
+  $("s6").style.opacity = clamp((t - 27.6) / .5);
+  $("s6-logo").style.transform = `scale(${.7 + .3 * out((t - 27.6) / .8)})`;
+  $("s6-url").style.opacity = clamp((t - 28.4) / .5);
+  $("s6-url").style.transform = `scale(${.9 + .1 * out((t - 28.4) / .5)})`;
+  $("s6-by").style.opacity = clamp((t - 29) / .5);
+
+  $("grid").style.transform = `translateY(${-(t * 6) % 54}px)`;
+}
+
+window.render = render;
+window.DURATION = DURATION;
+if (!location.search.includes("frames")) {
+  const start = performance.now();
+  (function loop() { render(((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
