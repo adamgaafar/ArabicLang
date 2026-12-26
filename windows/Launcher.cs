@@ -1,5 +1,5 @@
-// مشغّل ألف لويندوز: يجد جافا ويشغّل alang.jar
-// يُبنى مرتين: AStudio.exe (نافذة) و alang.exe (طرفية)
+// مشغّل ألف لويندوز: يجد جافا ويشغّل alef.jar
+// يُبنى مرتين: AStudio.exe (نافذة) و alef.exe (طرفية)
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -20,7 +20,7 @@ static class Launcher
 
     static string FindJar(string dir)
     {
-        string[] c = { Path.Combine(dir, "alang.jar"), Path.Combine(dir, "dist", "alang.jar"), Path.Combine(Path.Combine(dir, ".."), "dist", "alang.jar") };
+        string[] c = { Path.Combine(dir, "alef.jar"), Path.Combine(dir, "dist", "alef.jar"), Path.Combine(Path.Combine(dir, ".."), "dist", "alef.jar") };
         foreach (string p in c) if (File.Exists(p)) return Path.GetFullPath(p);
         return null;
     }
@@ -43,7 +43,7 @@ static class Launcher
         string exe = gui ? "javaw.exe" : "java.exe";
         List<string> c = new List<string>();
         c.Add(Path.Combine(dir, "runtime", "bin", exe));
-        string env = Environment.GetEnvironmentVariable("ALANG_JAVA");
+        string env = Environment.GetEnvironmentVariable("ALEF_JAVA");
         if (!string.IsNullOrEmpty(env)) c.Add(Path.Combine(env, "bin", exe));
         env = Environment.GetEnvironmentVariable("JAVA_HOME");
         if (!string.IsNullOrEmpty(env)) c.Add(Path.Combine(env, "bin", exe));
@@ -68,7 +68,7 @@ static class Launcher
 
     static int Fail(bool gui, string msg)
     {
-        if (gui) System.Windows.Forms.MessageBox.Show(msg, "Alang", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error,
+        if (gui) System.Windows.Forms.MessageBox.Show(msg, "Alef", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error,
             System.Windows.Forms.MessageBoxDefaultButton.Button1, System.Windows.Forms.MessageBoxOptions.RtlReading | System.Windows.Forms.MessageBoxOptions.RightAlign);
         else Console.Error.WriteLine(msg);
         return 1;
@@ -86,9 +86,9 @@ static class Launcher
 #endif
         string dir = AppDomain.CurrentDomain.BaseDirectory;
         string jar = FindJar(dir);
-        if (jar == null) return Fail(gui, "لم أجد الملف alang.jar بجوار البرنامج.\n" + dir);
+        if (jar == null) return Fail(gui, "لم أجد الملف alef.jar بجوار البرنامج.\n" + dir);
         string java = FindJava(dir, gui);
-        if (java == null) return Fail(gui, "لغة ألف تحتاج Java 8 أو أحدث.\nحمّلها مجاناً من: https://adoptium.net\n\nAlang needs Java 8+ (https://adoptium.net)");
+        if (java == null) return Fail(gui, "لغة ألف تحتاج Java 8 أو أحدث.\nحمّلها مجاناً من: https://adoptium.net\n\nAlef needs Java 8+ (https://adoptium.net)");
 
         StringBuilder sb = new StringBuilder();
         sb.Append("-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 ");
@@ -104,7 +104,7 @@ static class Launcher
         ProcessStartInfo psi = new ProcessStartInfo(java, sb.ToString());
         psi.UseShellExecute = false;
         // جافا تقرأ سطر الأوامر بترميز النظام فتضيع الحروف العربية؛ نرسلها هنا بأمان
-        psi.EnvironmentVariables["ALANG_ARGV"] = string.Join(" ", enc.ToArray());
+        psi.EnvironmentVariables["ALEF_ARGV"] = string.Join(" ", enc.ToArray());
         psi.WorkingDirectory = Environment.CurrentDirectory;
         try
         {

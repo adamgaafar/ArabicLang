@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.adamgaafar</groupId>
-    <artifactId>alang</artifactId>
+    <artifactId>alef</artifactId>
     <version>2.0.0</version>
     <packaging>jar</packaging>
-    <name>Alang - لغة ألف</name>
+    <name>Alef - لغة ألف</name>
     <description>Arabic, right-to-left data language with SQL-style queries, plus AStudio editor</description>
 
     <properties>
@@ -19,7 +19,7 @@
     <!-- لا توجد مكتبات خارجية: ألف مكتوبة بجافا فقط -->
 
     <build>
-        <finalName>alang</finalName>
+        <finalName>alef</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -37,7 +37,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>alang.Main</mainClass>
+                            <mainClass>alef.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
