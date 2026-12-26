@@ -1,11 +1,12 @@
 // يحوّل ad.html إلى إطارات PNG عبر Chrome بلا واجهة، ثم ffmpeg يصنع الفيديو
-// node render.mjs <chrome.exe> <outDir> [fps]
+// node render.mjs <chrome.exe> <outDir> [fps] [t1,t2,... للمعاينة فقط]
+// يكتب أيضاً events.json (توقيت المؤثرات الصوتية) لأداة sound.py
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 
-const [chrome, outDir, fpsArg] = process.argv.slice(2);
+const [chrome, outDir, fpsArg, previewArg] = process.argv.slice(2);
 const fps = Number(fpsArg || 30);
 mkdirSync(outDir, { recursive: true });
 const port = 9333;
@@ -31,6 +32,16 @@ const url = pathToFileURL(path.resolve("ad.html")).href + "?frames";
 await send("Page.navigate", { url });
 await sleep(2500);
 const dur = (await send("Runtime.evaluate", { expression: "DURATION", returnByValue: true })).result.result.value;
+const evs = (await send("Runtime.evaluate", { expression: "JSON.stringify(events())", returnByValue: true })).result.result.value;
+writeFileSync(path.join(outDir, "events.json"), evs);
+if (previewArg) {
+  for (const t of previewArg.split(",").map(Number)) {
+    await send("Runtime.evaluate", { expression: `render(${t})` });
+    const shot = await send("Page.captureScreenshot", { format: "png" });
+    writeFileSync(path.join(outDir, `p_${t}.png`), Buffer.from(shot.result.data, "base64"));
+  }
+  ws.close(); proc.kill(); console.log("preview done"); process.exit(0);
+}
 const n = Math.round(dur * fps);
 for (let f = 0; f < n; f++) {
   await send("Runtime.evaluate", { expression: `render(${f / fps})` });
